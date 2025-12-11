@@ -5,10 +5,6 @@ import org.springframework.stereotype.Service;
 @Service
 public class CalculatorService {
 
-    /**
-     * Operaciones binarias: a (op) b
-     * op ∈ { "+", "-", "*", "/" }
-     */
     public double binary(double a, double b, String operator) {
         switch (operator) {
             case "+":
@@ -19,43 +15,35 @@ public class CalculatorService {
                 return a * b;
             case "/":
                 if (b == 0) {
-                    throw new ArithmeticException("División entre cero");
+                    throw new ArithmeticException("Entry not valid");
                 }
                 return a / b;
             default:
-                throw new IllegalArgumentException("Operador no soportado: " + operator);
+                throw new IllegalArgumentException("Operator not supported: " + operator);
         }
     }
 
-    /**
-     * Operaciones unarias sobre un solo valor.
-     * op ∈ { "sqrt", "square", "reciprocal", "negate" }
-     */
     public double unary(double value, String operator) {
         switch (operator) {
             case "sqrt":
                 if (value < 0) {
-                    throw new ArithmeticException("Raíz de número negativo");
+                    throw new ArithmeticException("Entry not valid");
                 }
                 return Math.sqrt(value);
             case "square":
                 return value * value;
             case "reciprocal":
                 if (value == 0) {
-                    throw new ArithmeticException("No existe el recíproco de 0");
+                    throw new ArithmeticException("Entry not valid");
                 }
                 return 1.0 / value;
             case "negate":
                 return -value;
             default:
-                throw new IllegalArgumentException("Operación unaria no soportada: " + operator);
+                throw new IllegalArgumentException("Operator not supported: " + operator);
         }
     }
 
-    /**
-     * Porcentaje: base * (percent / 100).
-     * Ej: base = 200, percent = 10 → 20
-     */
     public double percent(double base, double percent) {
         return base * (percent / 100.0);
     }
